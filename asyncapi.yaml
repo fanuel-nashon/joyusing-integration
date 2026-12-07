@@ -1,0 +1,57 @@
+asyncapi: 3.0.0
+info:
+  title: Sample API (Websockets) for JoyUsing (SP550)
+  version: 1.0.0
+  description: |
+    This is a sample API for the JoyUsing Device. It is developed for internal Powercomputers device testing and not for any official integrations affiliated with JoyUsing
+
+    It is useful for: 
+    * Developers to see endpoint request and response structures
+    * Technical staff testing of JoyUsing Device
+
+    Please ensure that the drivers for this device are set up
+servers: 
+  test:
+    host: localhost:1868
+    protocol: ws
+channels:
+  signaturePad:
+    address: /
+    description: WebSocket connection to the JoyUsing signature pad service (M06SServer).
+      All commands are sent over this one connection as plain text,
+      and the device replies with JSON.
+    messages:
+      getDeviceInfoRequest:
+        summary: Request Device Information
+        payload: 
+          type: string
+          example: getDeviceInfo() 
+      getDeviceInfoReply:
+        summary: The device's information, or an error if it is not connected
+        payload:
+          type: object
+          properties:
+            Type:
+              type: string
+              example: getDeviceInfo
+              description: What method the device has replied to
+            ErrorMsg: 
+              type: string
+              example: "success"
+              description: The status of the result
+            Result: 
+              type: integer
+              example: 0
+              description: 0 = success, -1 = failure
+            Vendor: 
+              type: string
+              example: "JOYUSING"
+              description: The vendor of the device. Empty on failure
+            Product: 
+              type: string
+              example: "M06S"
+              description: The product name of the device. Empty on failure
+            Serial: 
+              type: string
+              example: "JY0C0G000414"
+              description: The serial number of the device. Empty on failure
